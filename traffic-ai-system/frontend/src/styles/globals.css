@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom Properties ──────────────────────────────────────────────── */
+:root {
+  --color-brand-primary: #10b981; /* emerald-500 */
+  --color-brand-secondary: #059669; /* emerald-600 */
+  --color-brand-accent: #34d399; /* emerald-400 */
+  --color-panel-bg: rgba(236, 253, 245, 0.85); /* emerald-50 */
+  --color-panel-border: rgba(167, 243, 208, 0.6); /* emerald-200 */
+  --color-text-dark: #064e3b; /* emerald-900 */
+  --color-text-light: #ecfdf5; /* emerald-50 */
+}
+
+/* ── Base ───────────────────────────────────────────────────────────── */
+body {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #bbf7d0 100%); /* green-50, green-100, green-200 */
+  color: var(--color-text-dark);
+  font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  min-height: 100vh;
+  transition: background 0.5s ease;
+}
+
+/* ── Typography Glow ───────────────────────────────────────────────── */
+.neon-text-blue {
+  color: #3b82f6;
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+}
+.neon-text-green {
+  color: #10b981;
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+}
+
+/* ── Glass Panel ────────────────────────────────────────────────────── */
+.glass-panel {
+  background: var(--color-panel-bg);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--color-panel-border);
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+  border-radius: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Traffic Light (Improved Contrast) ──────────────────────────────── */
+.traffic-light-container {
+  background: #1e293b;
+  padding: 8px;
+  border-radius: 12px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.light {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  opacity: 0.1;
+  transition: all 0.3s ease;
+  margin: 4px auto;
+  filter: brightness(0.6);
+}
+
+.light.red.active { 
+  background-color: #ef4444; 
+  opacity: 1; 
+  filter: brightness(1);
+  box-shadow: 0 0 20px #ef4444, inset 0 0 8px rgba(255,255,255,0.4); 
+}
+.light.yellow.active { 
+  background-color: #f59e0b; 
+  opacity: 1; 
+  filter: brightness(1);
+  box-shadow: 0 0 20px #f59e0b, inset 0 0 8px rgba(255,255,255,0.4); 
+}
+.light.green.active { 
+  background-color: #10b981; 
+  opacity: 1; 
+  filter: brightness(1);
+  box-shadow: 0 0 20px #10b981, inset 0 0 8px rgba(255,255,255,0.4); 
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ── Animations ─────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.pulse-subtle {
+  animation: pulse-subtle 2s infinite ease-in-out;
+}
+
+/* Video Feed Overlay */
+.video-overlay {
+  background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+}
+
+/* Road Styling in JunctionView */
+.junction-road {
+  background-color: #334155;
+  border: 2px solid #475569;
+}
+
+/* Specific component tweaks */
+.dashboard-grid {
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.card-title {
+  @apply text-slate-700 font-bold tracking-tight mb-4 flex items-center gap-2;
+}
+
+@keyframes scan {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { top: 100%; opacity: 0; }
+}
+.scanner-line { animation: scan 4s linear infinite; }
+
+@keyframes emergency-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  50% { transform: scale(1.05); box-shadow: 0 0 20px 10px rgba(239, 68, 68, 0); }
+}
+.emergency-vehicle { animation: emergency-pulse 1s infinite; }
+
